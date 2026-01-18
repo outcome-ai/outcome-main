@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outcome AI — Decision Intelligence for Dealers</title>
+  <meta name="description" content="Outcome AI helps dealers buy better, price smarter, and stop profit leaks with Buy Decision, Acquire Now, Stop Buying, and Acquisition Assist." />
+
+  <style>
+    :root{--contentW: 1040px; 
+      --bg:#0b0f16;
+      --panel:#0f1623;
+      --text:#eef3fb;
+      --muted:rgba(238,243,251,.72);
+      --muted2:rgba(238,243,251,.58);
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 18px 70px rgba(0,0,0,.55);
+      --shadow2: 0 10px 35px rgba(0,0,0,.35);
+      --r:18px;
+      --max:1120px;
+
+      --accent:#6aa6ff;
+      --good:#3ee08f;
+      --warn:#ffcf5a;
+      --bad:#ff5a6a;
+
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% -10%, rgba(106,166,255,.18), transparent 60%),
+        radial-gradient(900px 520px at 90% 0%, rgba(62,224,143,.10), transparent 60%),
+        radial-gradient(900px 520px at 60% 110%, rgba(255,90,106,.08), transparent 60%),
+        var(--bg);
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1120px;margin:0 auto;padding:28px 18px 92px;}
+
+    .nav{
+      position:sticky; top:12px; z-index:10;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 14px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(15,22,35,.78);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow2);
+    }
+
+    .brand{display:flex; gap:10px; align-items:center; font-weight:800; letter-spacing:-.01em}
+    .logoWrap{
+      width:52px;
+      height:52px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(120% 120% at 30% 20%, rgba(255,255,255,.10), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      box-shadow: 0 14px 34px rgba(0,0,0,.45);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .logoWrap img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      padding:0;                 /* no padding at all */
+      transform: scale(1.38);    /* fills tile top/bottom like app icon */
+      transform-origin:center center;
+      filter: drop-shadow(0 0 8px rgba(106,166,255,.15));
+    }
+    .brand small{display:block; font-weight:650; color:var(--muted2); letter-spacing:0}
+
+    .navlinks{display:flex; gap:14px; align-items:center}
+    .navlinks a{font-weight:650; color:var(--muted); font-size:14px}
+    .navlinks a:hover{color:var(--text)}
+
+    .btn{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:750;
+      font-size:14px;
+      cursor:pointer;
+      transition: .15s transform ease, .15s box-shadow ease, .15s background ease, .15s border-color ease;
+    }
+    .btn:hover{transform: translateY(-1px); box-shadow: var(--shadow2); border-color:rgba(255,255,255,.16)}
+    .btn.primary{
+      border-color: rgba(106,166,255,.45);
+      background: linear-gradient(135deg, rgba(106,166,255,.95), rgba(106,166,255,.65));
+      color:#08101e;
+    }
+
+    .card{
+      background:rgba(15,22,35,.78);
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:18px;
+      align-items:stretch;
+    }
+
+    .heroLeft{padding:28px 24px}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:10px;
+      font-weight:800; font-size:12px; letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--muted2);
+    }
+    .dot{
+      width:9px; height:9px; border-radius:999px;
+      background:linear-gradient(135deg, rgba(106,166,255,1), rgba(62,224,143,1));
+      box-shadow: 0 10px 24px rgba(106,166,255,.18);
+    }
+
+    h1{margin:12px 0 10px; font-size:46px; line-height:1.03; letter-spacing:-.03em}
+    .sub{color:var(--muted); font-size:16.5px; line-height:1.6; max-width:62ch}
+
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+
+    .trust{
+      margin-top:18px;
+      padding-top:14px;
+      border-top:1px solid var(--line);
+      color:var(--muted2);
+      font-size:13px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .pill{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      padding:8px 10px;
+      border-radius:999px;
+      font-weight:750;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .heroRight{padding:18px}
+    .visual{
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(600px 260px at 30% 0%, rgba(106,166,255,.16), transparent 60%),
+        radial-gradient(500px 260px at 80% 40%, rgba(62,224,143,.12), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      padding:16px;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .mockTop{display:flex; justify-content:space-between; align-items:center}
+    .mockTop b{font-size:13px}
+    .badge{
+      font-size:12px; font-weight:800;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(106,166,255,.35);
+      background:rgba(106,166,255,.10);
+      color:rgba(238,243,251,.92);
+    }
+
+    .miniGrid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .mini{
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:rgba(255,255,255,.05);
+      padding:12px;
+    }
+    .mini .k{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted2); font-weight:800}
+    .mini .v{margin-top:6px; font-size:18px; font-weight:900}
+    .mini .t{margin-top:6px; font-size:12.5px; color:var(--muted); line-height:1.45}
+    .mini.wide{grid-column:1 / -1}
+
+    .section{margin-top:18px; padding:24px}
+    .section h2{margin:0 0 10px; font-size:24px; letter-spacing:-.02em}
+    .section p{margin:0; color:var(--muted); line-height:1.6}
+
+    .grid3{margin-top:14px; display:grid; grid-template-columns:repeat(3, 1fr); gap:12px}
+    .feat{
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+    }
+    .feat b{display:block; margin-bottom:8px; font-size:14px}
+    .feat p{font-size:13.5px; color:var(--muted); margin:0}
+
+    .sayings{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:12px;
+    }
+    .quote{
+      padding:14px 14px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:rgba(255,255,255,.04);
+      font-weight:850;
+      letter-spacing:-.01em;
+      line-height:1.35;
+    }
+    .quote span{
+      display:block;
+      margin-top:8px;
+      font-weight:650;
+      font-size:12.5px;
+      color:var(--muted);
+      line-height:1.45;
+    }
+
+    .shots{margin-top:14px; display:grid; grid-template-columns:repeat(4, 1fr); gap:12px}
+    .shot{
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+      background:rgba(255,255,255,.03);
+      box-shadow: var(--shadow2);
+    }
+    .shot .img{
+      height:190px;
+      background: linear-gradient(135deg, rgba(106,166,255,.14), rgba(62,224,143,.10));
+      display:flex; align-items:center; justify-content:center;
+      color:var(--muted2);
+      font-weight:850;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:12px;
+      text-align:center;
+      padding:0 12px;
+    }
+    .shot .cap{padding:12px 12px 14px}
+    .shot .cap b{display:block; margin-bottom:6px}
+    .shot .cap span{color:var(--muted); font-size:13px; line-height:1.5}
+
+    .split{margin-top:14px; display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    form{margin-top:12px; display:grid; gap:10px}
+    .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    label{font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:900; color:var(--muted2)}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.20);
+      color:var(--text);
+      outline:none;
+      font: inherit;
+    }
+    textarea{min-height:96px; resize:vertical}
+    .fine{font-size:12.5px; color:var(--muted2); line-height:1.45}
+
+    details{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px 14px;
+      background:rgba(255,255,255,.04);
+    }
+    summary{cursor:pointer; font-weight:900}
+    details p{margin:8px 0 0; font-size:13px; color:var(--muted); line-height:1.55}
+
+    .footer{
+      margin-top:16px;
+      padding:14px 16px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:rgba(15,22,35,.65);
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media (max-width: 980px){
+      .coiSplit{grid-template-columns:1fr !important;}
+
+      .hero{grid-template-columns:1fr}
+      h1{font-size:40px}
+      .grid3{grid-template-columns:1fr}
+      .sayings{grid-template-columns:1fr}
+      .shots{grid-template-columns:1fr}
+      .split{grid-template-columns:1fr}
+      .row2{grid-template-columns:1fr}
+      .navlinks{display:none}
+    }
+  
+    /* Hero screenshot */
+    .heroShotWrap{
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+      background:rgba(255,255,255,.03);
+      box-shadow: var(--shadow2);
+    }
+    .heroShot{
+      display:block;
+      width:100%;
+      height:auto;
+    }
+    .heroShotCap{
+      padding:10px 12px 12px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+      background:rgba(15,22,35,.65);
+    }
+
+    /* Screens grid: 6 images */
+    .shots{margin-top:14px; display:grid; grid-template-columns:repeat(3, 1fr); gap:12px}
+    @media (max-width: 980px){
+      .coiSplit{grid-template-columns:1fr !important;}
+
+      .shots{grid-template-columns:1fr}
+    }
+
+  
+    /* Premium polish */
+    :root{
+      --ring: rgba(106,166,255,.32);
+    }
+    .wrap{padding:28px 18px 92px}
+    .card{border-color:rgba(255,255,255,.11)}
+    .section{padding:28px}
+    .section + .section{margin-top:20px}
+    h1{font-size:48px}
+    .sub{font-size:17px}
+    .btn{font-weight:800}
+    .btn.primary{box-shadow: 0 12px 34px rgba(106,166,255,.22)}
+    .nav{border-color:rgba(255,255,255,.12)}
+    .navlinks a{opacity:.92}
+    .navlinks a:hover{opacity:1}
+    .pill{border-color:rgba(255,255,255,.12)}
+    .feat{border-color:rgba(255,255,255,.12)}
+    .quote{border-color:rgba(255,255,255,.12)}
+    .footer{border-color:rgba(255,255,255,.12)}
+
+    /* Screenshot frame */
+    .shotFrame{
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:18px;
+      overflow:hidden;
+      background:
+        radial-gradient(1000px 420px at 35% 0%, rgba(106,166,255,.10), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow:
+        0 22px 60px rgba(0,0,0,.55),
+        inset 0 1px 0 rgba(255,255,255,.10);
+    }
+    .shotFrame img{display:block; width:100%; height:auto}
+    .shotMeta{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:12px 14px;
+      border-top:1px solid rgba(255,255,255,.10);
+      background:rgba(15,22,35,.72);
+    }
+    .shotMeta b{font-size:13px}
+    .shotMeta span{color:var(--muted); font-size:13px; line-height:1.45}
+    .shotTag{
+      font-size:12px; font-weight:900;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(106,166,255,.34);
+      background:rgba(106,166,255,.10);
+      color:rgba(238,243,251,.92);
+      white-space:nowrap;
+    }
+
+    /* Carousel */
+    .carousel{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+    .carouselTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .tabs{
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .tab{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      padding:9px 10px;
+      border-radius:999px;
+      font-weight:850;
+      font-size:12px;
+      color:rgba(238,243,251,.84);
+      cursor:pointer;
+      transition:.15s transform ease, .15s border-color ease, .15s background ease;
+      user-select:none;
+    }
+    .tab:hover{transform: translateY(-1px); border-color:rgba(255,255,255,.18)}
+    .tab.active{
+      border-color: rgba(106,166,255,.48);
+      background: rgba(106,166,255,.12);
+      box-shadow: 0 14px 32px rgba(106,166,255,.16);
+    }
+    .carouselNav{
+      display:flex; gap:10px; align-items:center;
+    }
+    .iconBtn{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      width:40px; height:40px;
+      border-radius:999px;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer;
+      transition:.15s transform ease, .15s border-color ease;
+      user-select:none;
+      font-weight:900;
+    }
+    .iconBtn:hover{transform: translateY(-1px); border-color:rgba(255,255,255,.18)}
+    .dots{display:flex; gap:6px; align-items:center}
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background:rgba(255,255,255,.22);
+      box-shadow:none;
+    }
+    .dot.on{background:rgba(106,166,255,.85);}
+
+    .fadeIn{animation: fadeIn .18s ease}
+    @keyframes fadeIn{from{opacity:.0; transform: translateY(2px)}to{opacity:1; transform:none}}
+
+    @media (max-width: 980px){
+      h1{font-size:42px}
+      .section{padding:22px}
+      .iconBtn{width:42px; height:42px}
+    }
+
+  
+    
+    /* Hero main (premium wrapping) */
+    .heroMain{ text-align:center; }
+    .heroMain h1{
+      margin-left:auto; margin-right:auto;
+      max-width: 28ch;
+      font-size: clamp(40px, 4.8vw, 60px);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+    }
+    .heroMain .sub{
+      margin-left:auto; margin-right:auto;
+      max-width: 62ch;
+      font-size: 18px;
+    }
+    .heroMain .ctaRow{ justify-content:center; }
+    @media (max-width: 640px){
+      .heroMain h1{ max-width: 20ch; font-size: 40px; }
+      .heroMain .sub{ font-size: 16px; }
+    }
+
+    /* Tabs: keep premium, prevent wrap weirdness */
+    .tabs{display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; -webkit-overflow-scrolling:touch}
+    .tabs::-webkit-scrollbar{height:6px}
+    .tabs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14); border-radius:999px}
+    .tab{white-space:nowrap}
+
+    /* Flip layout consistency */
+    .coiSplit{grid-template-columns: 1fr 1.25fr;}
+    .shotFrame{min-height: 420px;}
+    @media (max-width: 980px){
+      .coiSplit{grid-template-columns:1fr !important;}
+      .shotFrame{min-height:auto;}
+    }
+
+  
+    /* Width lock: every major section aligns to same container */
+    .card{width:100%; box-sizing:border-box;}
+    section.card.section{width:100%; box-sizing:border-box;}
+    .hero{width:100%;}
+
+  
+    /* Apple-premium flip controls */
+    .carouselTop{position:relative;}
+    .progressRail{
+      width:100%;
+      height:4px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      overflow:hidden;
+      margin-top:10px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .progressFill{
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background: rgba(106,166,255,.85);
+      transition: width .35s ease;
+      box-shadow: 0 10px 26px rgba(106,166,255,.18);
+    }
+    .shotFrame{
+      position:relative;
+      transform: translateZ(0);
+    }
+    .shotFrame::before{
+      content:"";
+      position:absolute; inset:0;
+      pointer-events:none;
+      background: radial-gradient(900px 380px at 25% 0%, rgba(106,166,255,.10), transparent 58%);
+      mix-blend-mode: screen;
+      opacity:.55;
+    }
+    .shotFrame img{
+      transition: opacity .18s ease, transform .28s ease;
+      will-change: opacity, transform;
+    }
+    .shotFrame img.swapOut{opacity:0; transform: translateY(4px) scale(.997);}
+    .shotFrame img.swapIn{opacity:1; transform:none;}
+
+  
+    /* True width lock: all major blocks align exactly */
+    header.nav, section.hero, section.card.section{
+      max-width: var(--contentW);
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+  
+    /* Founder quote styling */
+    #power .quote i{display:block; font-style:italic; opacity:.92; line-height:1.55;}
+
+  
+    /* Demo single column */
+    #demo{display:block;}
+    #demo > .card.section{width:100%;}
+  
+    .ctaNote{margin-top:10px; font-size:13px; opacity:.78; text-align:center}
+    .miniLabel{margin-top:8px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; opacity:.62}
+    .soWhat{margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,.08); font-size:13px; opacity:.85}
+
+  
+    /* Why Outcome Hits — founder quote full width */
+    #power .quoteWide{
+      margin-top:16px;
+      padding:16px 18px;
+      border-top:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    #power .quoteWide i{
+      display:block;
+      font-style:italic;
+      opacity:.92;
+      line-height:1.6;
+    }
+
+  
+    /* UX polish (Apple premium) */
+    :root{
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+    .reveal{
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(6px);
+      transition: opacity 700ms var(--ease), transform 700ms var(--ease), filter 900ms var(--ease);
+      transition-delay: var(--d, 0ms);
+      will-change: transform, opacity, filter;
+    }
+    .reveal.reveal-in{
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* background subtle motion */
+    body{
+      background-position: calc(50% + var(--mx, 0px)) calc(20% + var(--my, 0px));
+    }
+
+    /* Buttons */
+    button, .btn, a.btn{
+      transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), background 220ms var(--ease), border-color 220ms var(--ease), opacity 220ms var(--ease);
+      transform: translateZ(0);
+    }
+    button:hover, .btn:hover, a.btn:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(0,0,0,.35);
+    }
+    button:active, .btn:active, a.btn:active{
+      transform: translateY(0px) scale(.99);
+      box-shadow: 0 10px 28px rgba(0,0,0,.28);
+    }
+    button:focus-visible, .btn:focus-visible, a.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(106,166,255,.22), 0 12px 34px rgba(0,0,0,.35);
+      border-color: rgba(106,166,255,.6) !important;
+    }
+
+    /* Cards: depth + glass */
+    .card{
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 280ms var(--ease), box-shadow 280ms var(--ease), border-color 280ms var(--ease);
+    }
+    .card:hover{
+      border-color: rgba(255,255,255,.16);
+      box-shadow: 0 24px 70px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    /* Tabs/pills: tighter + premium */
+    .tabs, .tabRow{
+      gap: 8px !important;
+    }
+    .tab, .tabs button, .pill{
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .tab.active, .tabs button.active, .pill.active{
+      border-color: rgba(106,166,255,.55);
+      box-shadow: 0 16px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    /* Screenshot frame */
+    .shot, .screenShot, .screenWrap img, .shotImg{
+      transform: translateZ(0);
+      transition: transform 320ms var(--ease), box-shadow 320ms var(--ease);
+    }
+    .screenWrap:hover img, .shot:hover img{
+      transform: scale(1.01);
+      box-shadow: 0 30px 90px rgba(0,0,0,.55);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="nav">
+      <div class="brand">
+        <div class="logoWrap" aria-hidden="true">
+          <img src="assets/outcome-logo-white.png" alt="Outcome logo">
+        </div>
+        <div>
+          Outcome AI
+          <small>Decision intelligence for dealers</small>
+        </div>
+      </div>
+
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#product">Decision Screens</a>
+        <a href="#power">Why Outcome</a>
+        <a href="#screens">Screens</a>
+        <a href="#demo">Request demo</a>
+      </nav>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="btn" href="#screens">See screens</a>
+        <a class="btn primary" href="#demo">Request a demo</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="card heroLeft heroMain">
+        <div class="eyebrow"><span class="dot"></span> OUTCOME AI</div>
+
+        <h1>Every bad buy costs you twice. Once when you buy it — and again when it won’t sell.</h1>
+
+        <div class="sub">
+          The system that understands what decisions do to money over time.
+        </div>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="#demo">Request a demo</a>
+          <a class="btn" href="#power">View decision screens</a>
+        </div>
+      <div class="ctaNote">15 minutes. No integrations. Just clarity.</div>
+</div>
+</div>
+        </div>
+      </div>
+    </section>
+
+<section id="power" class="card section">
+  <h2>Why Outcome Hits</h2>
+  <p>Most dealers know what they own. Very few know where gross erodes first.</p>
+
+  <div class="grid3">
+    <div class="feat">
+      <b>Inventory problems don’t announce themselves. They compound quietly.</b>
+      <p>Outcome surfaces the signal before it becomes an aged unit and a price-cut.</p>
+    </div>
+    <div class="feat">
+      <b>Most losses start with delay.</b>
+      <p>Bad buys rarely look bad on Day 1. Outcome shows the trajectory.</p>
+    </div>
+    <div class="feat">
+      <b>Doing nothing is the expensive move.</b>
+      <p>Outcome quantifies what inaction costs—so your next step is obvious.</p>
+    </div>
+  </div>
+
+  <div class="quoteWide"><i>I didn’t build Outcome because dealers needed another tool. Dealers already have tools — but buying decisions still feel stressful. The problem isn’t data. It’s understanding what decisions do to money over time — early enough to act. That’s why Outcome exists.</i></div>
+</section>
+
+
+    <section id="screens" class="card section">
+      <h2>Outcome AI Decision Screens</h2>
+      <p class="fine">Same premium layout as COI — flip through each module and see the story Outcome tells.</p>
+      <div class="miniLabel">Flip through real decision screens.</div>
+
+      <div class="carouselTop" style="margin-top:14px;">
+        <div class="tabs" id="screenTabs"></div>
+
+        <div class="carouselNav">
+          <div class="iconBtn" id="prevBtn" aria-label="Previous">‹</div>
+          <div class="dots" id="screenDots" aria-label="Slide position"></div>
+          <div class="iconBtn" id="nextBtn" aria-label="Next">›</div>
+        </div>
+      </div>
+
+      <div class="progressRail" aria-hidden="true"><div class="progressFill" id="progressFill"></div></div>
+
+      <div class="coiSplit" style="margin-top:12px; display:grid; grid-template-columns: 1fr 1.2fr; gap:12px; align-items:start;">
+        <div class="feat" style="height:100%;">
+          <b id="flipLeftTitle">What Buy Decision exposes</b>
+          <div id="flipBullets" style="margin-top:10px; color: var(--muted); font-size:13.5px; line-height:1.6;">
+            <!-- bullets injected by JS -->
+          </div>
+          <div class="footer" style="margin-top:12px;">
+            <b>Translation:</b> <span id="flipTranslation">It’s clarity you can defend in the desk and explain in one sentence.</span>
+          </div>
+
+            <div class="soWhat">So you can make the call in 30 seconds—without guessing.</div>
+        </div>
+
+        <div class="shotFrame">
+          <img id="screenImg" src="assets/buydecision.png" alt="Outcome screenshot">
+          <div class="shotMeta">
+            <div>
+              <b id="screenTitle">Buy Decision</b><br/>
+              <span id="screenDesc">Clear yes/no + the dealer-friendly “why.”</span>
+            </div>
+            <div class="shotTag" id="screenTag">Decision</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="demo" class="card section">
+      <div class="card section">
+        <h2>Request a demo</h2>
+        <p class="fine"><b>15 minutes.</b> No integrations. No commitments. Just clarity.</p>
+
+        <form id="demoForm">
+          <div class="row2">
+            <div>
+              <label>Full name</label>
+              <input name="name" required placeholder="John Smith" />
+            </div>
+            <div>
+              <label>Dealership</label>
+              <input name="dealership" required placeholder="ABC Motors" />
+            </div>
+          </div>
+
+          <div class="row2">
+            <div>
+              <label>Email</label>
+              <input type="email" name="email" required placeholder="john@abcmotors.com" />
+            </div>
+            <div>
+              <label>Phone</label>
+              <input name="phone" placeholder="(555) 555-5555" />
+            </div>
+          </div>
+
+          <div class="row2">
+            <div>
+              <label>Role</label>
+              <select name="role" required>
+                <option value="" selected disabled>Select…</option>
+                <option>Dealer Principal</option>
+                <option>General Manager</option>
+                <option>Used Car Manager</option>
+                <option>Buyer / Acquisition</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label>Avg used inventory</label>
+              <select name="inventory">
+                <option value="" selected disabled>Select…</option>
+                <option>0–40</option>
+                <option>41–80</option>
+                <option>81–120</option>
+                <option>121–200</option>
+                <option>200+</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label>What are you trying to fix?</label>
+            <textarea name="notes" placeholder="Bad buys, aging, recon surprises, pricing discipline, gross stability…"></textarea>
+          </div>
+
+          <button class="btn primary" type="submit">Submit request</button>
+          <div class="fine">No spam. This goes straight to Brian for scheduling.</div>
+        </form>
+      </div></section>
+
+    <div class="footer">
+      © <span id="yr"></span> Outcome AI. Built for dealer decision-makers.
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Temporary: email demo requests directly to you until you set up an Outcome inbox.
+    const LEAD_EMAIL = 'blvwfox@gmail.com';
+
+    document.getElementById('demoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      const subject = `Outcome AI Demo Request — ${data.dealership || 'Dealership'}`;
+      const body = [
+        `Name: ${data.name || ''}`,
+        `Email: ${data.email || ''}`,
+        `Phone: ${data.phone || ''}`,
+        `Dealership: ${data.dealership || ''}`,
+        `Role: ${data.role || ''}`,
+        `Avg used inventory: ${data.inventory || ''}`,
+        '',
+        'What are you trying to fix?',
+        (data.notes || '')
+      ].join('\n');
+
+      const mailto = `mailto:${encodeURIComponent(LEAD_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+      form.reset();
+    });
+  </script>
+
+  <script>
+    // Premium screenshot flip (COI-style left panel + right screenshot)
+    (function(){
+      const slides = [
+        {
+          key:"buydecision",
+          title:"Buy Decision",
+          desc:"Clear yes/no + the dealer-friendly “why.”",
+          tag:"Decision",
+          src:"assets/buydecision.png",
+          leftTitle:"What Buy Decision exposes",
+          bullets:[
+            "How strongly this VIN matches your store’s history",
+            "Where the risk actually comes from (not guesswork)",
+            "What usually happens next if discipline slips",
+            "The one-liner you can defend to your DP/GM"
+          ],
+          translation:"It’s clarity you can defend in the desk and explain in one sentence."
+        },
+        {
+          key:"acquirenow",
+          title:"Acquire Now",
+          desc:"High-probability opportunities you can act on today.",
+          tag:"Opportunity",
+          src:"assets/acquirenow.png",
+          leftTitle:"What Acquire Now exposes",
+          bullets:[
+            "Which units fit your store’s turn + margin profile",
+            "Where the market is moving faster than you think",
+            "Buy-to discipline so you don’t chase the wrong deal",
+            "Confidence you can act on today"
+          ],
+          translation:"It’s a short list of moves that actually make the store money."
+        },
+        {
+          key:"stopbuying",
+          title:"Stop Buying",
+          desc:"Patterns that quietly kill gross — flagged early.",
+          tag:"Risk",
+          src:"assets/stopbuying.png",
+          leftTitle:"What Stop Buying exposes",
+          bullets:[
+            "The profiles that repeatedly compress your front gross",
+            "Signals like recon variance and thin buffers above the line",
+            "When your store typically gets hurt on this pattern",
+            "Guidance that keeps you from repeating the same mistake"
+          ],
+          translation:"It’s the ‘don’t do this again’ list — backed by your history."
+        },
+        {
+          key:"acquisitionassist",
+          title:"Acquisition Assist",
+          desc:"Discipline line + walk-away guidance that protects margin.",
+          tag:"Guardrails",
+          src:"assets/acquisitionassist.png",
+          leftTitle:"What Acquisition Assist exposes",
+          bullets:[
+            "Your discipline line (buy-to) and where the deal breaks",
+            "Walk-away guidance that prevents emotional buys",
+            "Guardrails that keep recon + margin inside control",
+            "Peer context so you know what ‘good’ looks like"
+          ],
+          translation:"It’s the discipline system that prevents damage before it hits inventory."
+        },
+        {
+          key:"outcomememory",
+          title:"Outcome Memory",
+          desc:"Store-history context so you stop repeating the same mistakes.",
+          tag:"Memory",
+          src:"assets/outcomememory.png",
+          leftTitle:"What Outcome Memory exposes",
+          bullets:[
+            "How many times you’ve owned this profile and what happened",
+            "Average front, recon, and days-to-sell for your store",
+            "Loss insights (where margin compresses and when)",
+            "Guardrail context so you stay inside your line"
+          ],
+          translation:"It’s institutional memory — so your store gets smarter over time."
+        },
+        {
+          key:"costofinaction",
+          title:"Cost of Inaction",
+          desc:"What waiting is costing you — in dollars — right now.",
+          tag:"COI",
+          src:"assets/costofinaction.png",
+          leftTitle:"What COI exposes",
+          bullets:[
+            "Where the store is leaking profit right now",
+            "What needs an immediate fix vs. what can wait",
+            "Which units are silently compounding risk every day",
+            "The ‘do this’ actions that stop the bleed"
+          ],
+          translation:"It’s a scoreboard for delayed decisions — in dollars."
+        },
+      ];
+
+      const img = document.getElementById('screenImg');
+      const title = document.getElementById('screenTitle');
+      const desc = document.getElementById('screenDesc');
+      const tag = document.getElementById('screenTag');
+      const tabs = document.getElementById('screenTabs');
+      const dots = document.getElementById('screenDots');
+      const prev = document.getElementById('prevBtn');
+      const next = document.getElementById('nextBtn');
+
+      const leftTitle = document.getElementById('flipLeftTitle');
+      const bulletsWrap = document.getElementById('flipBullets');
+      const translation = document.getElementById('flipTranslation');
+
+      if(!img || !tabs || !dots || !prev || !next) return;
+
+      let i = 0;
+
+      function renderTabs(){
+        tabs.innerHTML = '';
+        slides.forEach((s, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'tab' + (idx===i ? ' active' : '');
+          b.textContent = s.title;
+          b.addEventListener('click', () => go(idx));
+          tabs.appendChild(b);
+        });
+      }
+
+      function renderDots(){
+        dots.innerHTML = '';
+        slides.forEach((_, idx) => {
+          const d = document.createElement('div');
+          d.className = 'dot' + (idx===i ? ' on' : '');
+          d.addEventListener('click', () => go(idx));
+          dots.appendChild(d);
+        });
+      }
+
+      function renderBullets(list){
+        bulletsWrap.innerHTML = '';
+        const ul = document.createElement('ul');
+        ul.style.margin = '0';
+        ul.style.paddingLeft = '18px';
+        ul.style.display = 'grid';
+        ul.style.gap = '8px';
+        list.forEach(t => {
+          const li = document.createElement('li');
+          li.textContent = t;
+          ul.appendChild(li);
+        });
+        bulletsWrap.appendChild(ul);
+      }
+
+      function go(idx){
+        i = (idx + slides.length) % slides.length;
+        const s = slides[i];
+
+        img.classList.remove('fadeIn');
+        img.classList.add('swapOut');
+        // allow CSS to apply
+        setTimeout(() => {
+          img.src = s.src;
+          img.alt = s.title + " screenshot";
+          img.classList.remove('swapOut');
+          img.classList.add('swapIn');
+          setTimeout(() => img.classList.remove('swapIn'), 260);
+        }, 120);
+title.textContent = s.title;
+        desc.textContent = s.desc;
+        tag.textContent = s.tag;
+
+        if(leftTitle) leftTitle.textContent = s.leftTitle;
+        if(translation) translation.textContent = s.translation;
+        if(bulletsWrap) renderBullets(s.bullets);
+
+        
+        if(progressFill){ progressFill.style.width = ((i+1)/slides.length*100).toFixed(2) + '%'; }
+renderTabs();
+        renderDots();
+      }
+
+      prev.addEventListener('click', () => go(i-1));
+      next.addEventListener('click', () => go(i+1));
+
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'ArrowLeft') go(i-1);
+        if(e.key === 'ArrowRight') go(i+1);
+      });
+
+      go(0);
+    })();
+  </script>
+
+<script>
+(() => {
+  // Smooth anchor scroll (native smooth is fine, but we want consistent offset)
+  const header = document.querySelector('header') || document.querySelector('.nav') || document.querySelector('.topbar');
+  const offset = () => (header ? header.getBoundingClientRect().height + 14 : 86);
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      const el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      const top = window.scrollY + el.getBoundingClientRect().top - offset();
+      window.scrollTo({ top, behavior: 'smooth' });
+      history.replaceState(null, '', id);
+    });
+  });
+
+  // Scroll reveal
+  const items = Array.from(document.querySelectorAll('.card.section, .hero, .screens, #power .feat, #power .quoteWide'));
+  items.forEach((el, i) => {
+    el.classList.add('reveal');
+    el.style.setProperty('--d', `${Math.min(i * 40, 220)}ms`);
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(ent => {
+      if (ent.isIntersecting) ent.target.classList.add('reveal-in');
+    });
+  }, { threshold: 0.16, rootMargin: '0px 0px -10% 0px' });
+
+  items.forEach(el => io.observe(el));
+
+  // Subtle parallax on background glow (Apple-ish)
+  const glow = document.querySelector('.bgGlow') || document.querySelector('.bg') || document.body;
+  let raf = null;
+  window.addEventListener('mousemove', (e) => {
+    if (!glow) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 10;
+    const y = (e.clientY / window.innerHeight - 0.5) * 10;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      glow.style.setProperty('--mx', `${x}px`);
+      glow.style.setProperty('--my', `${y}px`);
+    });
+  }, { passive: true });
+
+  // Premium carousel: keyboard + swipe + momentum dots
+  const root = document.querySelector('#screens') || document.querySelector('#screensSection') || document.querySelector('[data-screens]');
+  if (!root) return;
+
+  const tabs = Array.from(root.querySelectorAll('.tab, .tabs button, .tabs .pill, [data-tab]')).filter(Boolean);
+  const next = root.querySelector('.next, .arrow.next, [data-next]');
+  const prev = root.querySelector('.prev, .arrow.prev, [data-prev]');
+  const panel = root.querySelector('.screenWrap, .screenPanel, .flipWrap, .carousel') || root;
+
+  const getActive = () => tabs.findIndex(t => t.classList.contains('active') || t.getAttribute('aria-selected') === 'true');
+  const setActive = (idx) => {
+    if (!tabs.length) return;
+    idx = (idx + tabs.length) % tabs.length;
+    tabs.forEach((t, i) => {
+      t.classList.toggle('active', i === idx);
+      if (t.setAttribute) t.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+    });
+    // If existing page has a click handler, trigger it
+    tabs[idx].dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  };
+
+  window.addEventListener('keydown', (e) => {
+    if (!root || !tabs.length) return;
+    if (e.key === 'ArrowRight') setActive(getActive() + 1);
+    if (e.key === 'ArrowLeft') setActive(getActive() - 1);
+  });
+
+  // Swipe on mobile
+  let sx = 0, sy = 0, touching = false;
+  panel.addEventListener('touchstart', (e) => {
+    if (!e.touches || !e.touches[0]) return;
+    touching = true;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+
+  panel.addEventListener('touchend', (e) => {
+    if (!touching) return;
+    touching = false;
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - sx;
+    const dy = t.clientY - sy;
+    if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
+    setActive(getActive() + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+})();
+</script>
+
+</body>
+</html>
+

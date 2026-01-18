@@ -1,0 +1,29 @@
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Temporary: email demo requests directly to you until you set up an Outcome inbox.
+    const LEAD_EMAIL = 'blvwfox@gmail.com';
+
+    document.getElementById('demoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      const subject = `Outcome AI Demo Request — ${data.dealership || 'Dealership'}`;
+      const body = [
+        `Name: ${data.name || ''}`,
+        `Email: ${data.email || ''}`,
+        `Phone: ${data.phone || ''}`,
+        `Dealership: ${data.dealership || ''}`,
+        `Role: ${data.role || ''}`,
+        `Avg used inventory: ${data.inventory || ''}`,
+        '',
+        'What are you trying to fix?',
+        (data.notes || '')
+      ].join('\n');
+
+      const mailto = `mailto:${encodeURIComponent(LEAD_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+      form.reset();
+    });
+  </script>
